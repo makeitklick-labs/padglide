@@ -1,0 +1,50 @@
+name: Padglide
+options:
+  developmentLanguage: en
+  deploymentTarget:
+    macOS: "26.0"
+
+# In a folder of its own: XcodeGen puts files from the root into a group named after the checkout folder, and the
+# project would differ from clone to clone.
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
+packages:
+  PadglideKit:
+    path: Packages/PadglideKit
+
+targets:
+  Padglide:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    dependencies:
+      - package: PadglideKit
+        product: PadglideCore
+      - package: PadglideKit
+        product: PadglideInput
+      - package: PadglideKit
+        product: PadglideActions
+    settings:
+      base:
+        PRODUCT_NAME: Padglide
+        PRODUCT_BUNDLE_IDENTIFIER: de.pg-development.padglide
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: App/Resources/Padglide.entitlements
+        # Holds what Xcode has no build setting for. The rest is generated and merged with it.
+        INFOPLIST_FILE: App/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSUIElement: YES
+        # App/Resources/AppIcon.icon, made with Icon Composer's format.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_NSAppleEventsUsageDescription: "This app reads and sets the playback position in Music and Spotify."
+
+schemes:
+  Padglide:
+    build:
+      targets:
+        Padglide: all

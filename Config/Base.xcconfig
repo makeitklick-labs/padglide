@@ -1,0 +1,2 @@
+// Machine-specific signing settings live in Local.xcconfig in the repository root, which is not checked in.
+#include? "../Local.xcconfig"

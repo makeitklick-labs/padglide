@@ -1,0 +1,486 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01E40A2BE8FC06E89E445909 /* ParameterPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658A1D03D90E134C46EB86B2 /* ParameterPrompt.swift */; };
+		09C19B26E4A8BA229A845487 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = CAC7596FF002DBB8294B2F30 /* AppIcon.icon */; };
+		23DA513B026900D4A6D50524 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45B4EC60BFB12CE1EE134B73 /* AppModel.swift */; };
+		26B4688760EBCD33CE02B433 /* HUDController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34EABACA02FF7442C9C9E8DF /* HUDController.swift */; };
+		310BFDD14388B20B282F90F2 /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 512F33388AE4B6012ED8A2FA /* StatusItemController.swift */; };
+		3B28D3B240838CBD16EE1D82 /* PadglideInput in Frameworks */ = {isa = PBXBuildFile; productRef = 2AD6EA9DFCBEE8522D2FE158 /* PadglideInput */; };
+		45C8E0C70CD04D3723857361 /* PadglideCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0FC022B90B7CB219371A2A4C /* PadglideCore */; };
+		4E8909646FC08165206F42F6 /* PreviewRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D858AAE3AA19D151E53405C2 /* PreviewRenderer.swift */; };
+		5730B777CFA30060F6A57F9F /* PopoverRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCF75F188E512613186E675 /* PopoverRoot.swift */; };
+		64239D3B770D6B04FEDB8A64 /* ActionPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE63CD92113079DEA867E55E /* ActionPicker.swift */; };
+		687CE6B18668B1D7A0056B9E /* TrackpadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ACC185524D00B71D9B81B4D /* TrackpadView.swift */; };
+		6B28E4952AC8D6614A6F8E8E /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A132C6817AD93E124225A21 /* Design.swift */; };
+		713F641D9F00578EC3CA8F93 /* WelcomeWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBDD44F96A970A2EAC55FBE5 /* WelcomeWindow.swift */; };
+		72D68D2C8881308BF8728BF1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5FB0D8BE9A52A2F06EADEBF6 /* Localizable.xcstrings */; };
+		76D0DE594CEAB577DAF06490 /* LayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8AE766402E2A3067A68785 /* LayerBar.swift */; };
+		873DAB6EF9885F0FDCD54B81 /* PadglideActions in Frameworks */ = {isa = PBXBuildFile; productRef = 170FDBA9F8E675DAB8238CB5 /* PadglideActions */; };
+		932D304B8443927F92F6584B /* ShortcutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF2B77EE72CAE71D75BECCB /* ShortcutRecorder.swift */; };
+		9DF37B54AFB066A4245682E8 /* LiveInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C06AE6F62F6690F8C2177F /* LiveInput.swift */; };
+		A117DCAA47DDC53A44D15575 /* GesturesTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 483DFBD62FCA1C1AD84081F1 /* GesturesTab.swift */; };
+		A2E59253D9100C4F7B90877A /* FieldDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53D0451CC0A85EC38FF0E463 /* FieldDetail.swift */; };
+		D33E973CA0E6C62BD64FE83F /* TouchInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A5DD5FB393E19B1B6BBFE8 /* TouchInspector.swift */; };
+		D6B315CE9EE3406C91976265 /* SettingsWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 991BE0F290B8FC8CED63D6AE /* SettingsWindow.swift */; };
+		F14509B29894863A1694FC41 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 15F1EA035F6DD122D61C6525 /* InfoPlist.strings */; };
+		F7579B5FA8E617F7E377D178 /* PadglideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F735E278DC19B1FDF5DBFA30 /* PadglideApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1801ACB3B65B6923A2724BCF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		34EABACA02FF7442C9C9E8DF /* HUDController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDController.swift; sourceTree = "<group>"; };
+		3BCF75F188E512613186E675 /* PopoverRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverRoot.swift; sourceTree = "<group>"; };
+		3BD0DB4D3E53E713852B73DC /* Padglide.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Padglide.entitlements; sourceTree = "<group>"; };
+		45B4EC60BFB12CE1EE134B73 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		483DFBD62FCA1C1AD84081F1 /* GesturesTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GesturesTab.swift; sourceTree = "<group>"; };
+		512F33388AE4B6012ED8A2FA /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		53D0451CC0A85EC38FF0E463 /* FieldDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldDetail.swift; sourceTree = "<group>"; };
+		5D23003FA68857FA026B71DE /* Padglide.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Padglide.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5FB0D8BE9A52A2F06EADEBF6 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		658A1D03D90E134C46EB86B2 /* ParameterPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParameterPrompt.swift; sourceTree = "<group>"; };
+		71D5DAE2F2A8B08A5E4E574D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		7A132C6817AD93E124225A21 /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
+		7ACC185524D00B71D9B81B4D /* TrackpadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadView.swift; sourceTree = "<group>"; };
+		7DF2B77EE72CAE71D75BECCB /* ShortcutRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorder.swift; sourceTree = "<group>"; };
+		991BE0F290B8FC8CED63D6AE /* SettingsWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindow.swift; sourceTree = "<group>"; };
+		AB8AE766402E2A3067A68785 /* LayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayerBar.swift; sourceTree = "<group>"; };
+		AF44F09C32050CACE69ACB0F /* PadglideKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PadglideKit; path = Packages/PadglideKit; sourceTree = SOURCE_ROOT; };
+		B1A5DD5FB393E19B1B6BBFE8 /* TouchInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchInspector.swift; sourceTree = "<group>"; };
+		B3C06AE6F62F6690F8C2177F /* LiveInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveInput.swift; sourceTree = "<group>"; };
+		B97984D282277FD314EEFAD9 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		BE63CD92113079DEA867E55E /* ActionPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionPicker.swift; sourceTree = "<group>"; };
+		CAC7596FF002DBB8294B2F30 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		D858AAE3AA19D151E53405C2 /* PreviewRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewRenderer.swift; sourceTree = "<group>"; };
+		DBDD44F96A970A2EAC55FBE5 /* WelcomeWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeWindow.swift; sourceTree = "<group>"; };
+		F14B042444395ECAC29E9DAF /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F735E278DC19B1FDF5DBFA30 /* PadglideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadglideApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5D2B16ACBD579144906B6D04 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				45C8E0C70CD04D3723857361 /* PadglideCore in Frameworks */,
+				3B28D3B240838CBD16EE1D82 /* PadglideInput in Frameworks */,
+				873DAB6EF9885F0FDCD54B81 /* PadglideActions in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		010B18F6F133D0DA514EE3F6 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				B97984D282277FD314EEFAD9 /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		10FE9D85CB6E0B3871375084 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				AF44F09C32050CACE69ACB0F /* PadglideKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		776B57DBA22217A28EE2AB44 = {
+			isa = PBXGroup;
+			children = (
+				87F2101368E41476E3274FE1 /* App */,
+				010B18F6F133D0DA514EE3F6 /* Config */,
+				10FE9D85CB6E0B3871375084 /* Packages */,
+				CA37D7323191913E7C7B41A7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		87F2101368E41476E3274FE1 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				45B4EC60BFB12CE1EE134B73 /* AppModel.swift */,
+				7A132C6817AD93E124225A21 /* Design.swift */,
+				34EABACA02FF7442C9C9E8DF /* HUDController.swift */,
+				B3C06AE6F62F6690F8C2177F /* LiveInput.swift */,
+				F735E278DC19B1FDF5DBFA30 /* PadglideApp.swift */,
+				D858AAE3AA19D151E53405C2 /* PreviewRenderer.swift */,
+				991BE0F290B8FC8CED63D6AE /* SettingsWindow.swift */,
+				512F33388AE4B6012ED8A2FA /* StatusItemController.swift */,
+				B1A5DD5FB393E19B1B6BBFE8 /* TouchInspector.swift */,
+				DBDD44F96A970A2EAC55FBE5 /* WelcomeWindow.swift */,
+				A7D314ED68094910E409BF2C /* Resources */,
+				8D4C5D4C473F8D5456BB379A /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8D4C5D4C473F8D5456BB379A /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BE63CD92113079DEA867E55E /* ActionPicker.swift */,
+				53D0451CC0A85EC38FF0E463 /* FieldDetail.swift */,
+				483DFBD62FCA1C1AD84081F1 /* GesturesTab.swift */,
+				AB8AE766402E2A3067A68785 /* LayerBar.swift */,
+				658A1D03D90E134C46EB86B2 /* ParameterPrompt.swift */,
+				3BCF75F188E512613186E675 /* PopoverRoot.swift */,
+				7DF2B77EE72CAE71D75BECCB /* ShortcutRecorder.swift */,
+				7ACC185524D00B71D9B81B4D /* TrackpadView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A7D314ED68094910E409BF2C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				CAC7596FF002DBB8294B2F30 /* AppIcon.icon */,
+				1801ACB3B65B6923A2724BCF /* Info.plist */,
+				5FB0D8BE9A52A2F06EADEBF6 /* Localizable.xcstrings */,
+				3BD0DB4D3E53E713852B73DC /* Padglide.entitlements */,
+				15F1EA035F6DD122D61C6525 /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		CA37D7323191913E7C7B41A7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5D23003FA68857FA026B71DE /* Padglide.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0ABF23CB383C37EFEA2BF829 /* Padglide */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 956CD66E4AAF69D645AF51C8 /* Build configuration list for PBXNativeTarget "Padglide" */;
+			buildPhases = (
+				96FF498EB4C421CF4017FD27 /* Sources */,
+				7B0856261348457B1CF72C7B /* Resources */,
+				5D2B16ACBD579144906B6D04 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Padglide;
+			packageProductDependencies = (
+				0FC022B90B7CB219371A2A4C /* PadglideCore */,
+				2AD6EA9DFCBEE8522D2FE158 /* PadglideInput */,
+				170FDBA9F8E675DAB8238CB5 /* PadglideActions */,
+			);
+			productName = Padglide;
+			productReference = 5D23003FA68857FA026B71DE /* Padglide.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CAD26BAA99CCF63E074408DF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = A4EFD7D92157A755787BC35C /* Build configuration list for PBXProject "Padglide" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				de,
+				en,
+			);
+			mainGroup = 776B57DBA22217A28EE2AB44;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1CA78CE684510A494DD5B70A /* XCLocalSwiftPackageReference "Packages/PadglideKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CA37D7323191913E7C7B41A7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0ABF23CB383C37EFEA2BF829 /* Padglide */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7B0856261348457B1CF72C7B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				09C19B26E4A8BA229A845487 /* AppIcon.icon in Resources */,
+				F14509B29894863A1694FC41 /* InfoPlist.strings in Resources */,
+				72D68D2C8881308BF8728BF1 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		96FF498EB4C421CF4017FD27 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64239D3B770D6B04FEDB8A64 /* ActionPicker.swift in Sources */,
+				23DA513B026900D4A6D50524 /* AppModel.swift in Sources */,
+				6B28E4952AC8D6614A6F8E8E /* Design.swift in Sources */,
+				A2E59253D9100C4F7B90877A /* FieldDetail.swift in Sources */,
+				A117DCAA47DDC53A44D15575 /* GesturesTab.swift in Sources */,
+				26B4688760EBCD33CE02B433 /* HUDController.swift in Sources */,
+				76D0DE594CEAB577DAF06490 /* LayerBar.swift in Sources */,
+				9DF37B54AFB066A4245682E8 /* LiveInput.swift in Sources */,
+				F7579B5FA8E617F7E377D178 /* PadglideApp.swift in Sources */,
+				01E40A2BE8FC06E89E445909 /* ParameterPrompt.swift in Sources */,
+				5730B777CFA30060F6A57F9F /* PopoverRoot.swift in Sources */,
+				4E8909646FC08165206F42F6 /* PreviewRenderer.swift in Sources */,
+				D6B315CE9EE3406C91976265 /* SettingsWindow.swift in Sources */,
+				932D304B8443927F92F6584B /* ShortcutRecorder.swift in Sources */,
+				310BFDD14388B20B282F90F2 /* StatusItemController.swift in Sources */,
+				D33E973CA0E6C62BD64FE83F /* TouchInspector.swift in Sources */,
+				687CE6B18668B1D7A0056B9E /* TrackpadView.swift in Sources */,
+				713F641D9F00578EC3CA8F93 /* WelcomeWindow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		15F1EA035F6DD122D61C6525 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F14B042444395ECAC29E9DAF /* de */,
+				71D5DAE2F2A8B08A5E4E574D /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		5A7FC8B5BDBA3EFE6228B894 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B97984D282277FD314EEFAD9 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8024EB3865435A95CE04839D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B97984D282277FD314EEFAD9 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A3FAF661DFE476386F5899AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/Padglide.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "This app reads and sets the playback position in Music and Spotify.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.pg-development.padglide";
+				PRODUCT_NAME = Padglide;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		CAFDD87BD067D23A5F919E3E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/Padglide.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "This app reads and sets the playback position in Music and Spotify.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.pg-development.padglide";
+				PRODUCT_NAME = Padglide;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		956CD66E4AAF69D645AF51C8 /* Build configuration list for PBXNativeTarget "Padglide" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3FAF661DFE476386F5899AC /* Debug */,
+				CAFDD87BD067D23A5F919E3E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A4EFD7D92157A755787BC35C /* Build configuration list for PBXProject "Padglide" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7FC8B5BDBA3EFE6228B894 /* Debug */,
+				8024EB3865435A95CE04839D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		1CA78CE684510A494DD5B70A /* XCLocalSwiftPackageReference "Packages/PadglideKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/PadglideKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0FC022B90B7CB219371A2A4C /* PadglideCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PadglideCore;
+		};
+		170FDBA9F8E675DAB8238CB5 /* PadglideActions */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PadglideActions;
+		};
+		2AD6EA9DFCBEE8522D2FE158 /* PadglideInput */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PadglideInput;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = CAD26BAA99CCF63E074408DF /* Project object */;
+}

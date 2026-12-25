@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padglide – Mockup Menüleiste</title>
+<style>
+  :root {
+    --bg: #dfe6ee; --bg2: #b9c8d8; --bar: rgba(255,255,255,.55); --ink: #1d1d1f; --ink2: #6e6e73;
+    --panel: rgba(246,246,248,.86); --card: rgba(255,255,255,.75); --line: rgba(0,0,0,.1);
+    --accent: #0a6cff; --accent-soft: rgba(10,108,255,.14); --pad: #e3e3e7; --pad-line: rgba(0,0,0,.16);
+    --tile: rgba(255,255,255,.8); --key: #fff; --shadow: 0 18px 50px rgba(0,0,0,.28), 0 0 0 .5px rgba(0,0,0,.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c2733; --bg2: #0e141b; --bar: rgba(30,30,32,.6); --ink: #f5f5f7; --ink2: #a1a1a6;
+      --panel: rgba(40,40,43,.88); --card: rgba(255,255,255,.07); --line: rgba(255,255,255,.12);
+      --accent: #3d8bff; --accent-soft: rgba(61,139,255,.22); --pad: #1f1f22; --pad-line: rgba(255,255,255,.16);
+      --tile: rgba(255,255,255,.1); --key: #5a5a5e; --shadow: 0 18px 50px rgba(0,0,0,.6), 0 0 0 .5px rgba(255,255,255,.18);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font: 13px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--ink); background: linear-gradient(160deg, var(--bg), var(--bg2)); overflow: hidden; -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; }
+  .menubar { height: 28px; background: var(--bar); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+    display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 14px; }
+  .menubar .left { margin-right: auto; display: flex; gap: 18px; font-weight: 500; }
+  .menubar .left b { font-weight: 700; }
+  .status { opacity: .8; }
+  .tray { width: 30px; height: 22px; border-radius: 5px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
+  .tray.open { background: var(--accent-soft); }
+  .tray svg { width: 18px; height: 18px; }
+
+  .popover { position: absolute; top: 34px; right: 96px; width: 400px; border-radius: 14px; background: var(--panel);
+    backdrop-filter: blur(40px) saturate(1.6); -webkit-backdrop-filter: blur(40px) saturate(1.6); box-shadow: var(--shadow); padding: 14px; display: none; }
+  .popover.open { display: block; }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .head h1 { font-size: 15px; margin: 0; font-weight: 650; }
+  .head .sub { color: var(--ink2); font-size: 11.5px; }
+  .grow { flex: 1; }
+  .switch { width: 38px; height: 22px; border-radius: 11px; border: 0; background: rgba(120,120,128,.32); position: relative; cursor: pointer; flex: none; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s; }
+  .switch.on { background: #34c759; }
+  .switch.on::after { transform: translateX(16px); }
+  .switch.small { width: 30px; height: 18px; border-radius: 9px; }
+  .switch.small::after { width: 14px; height: 14px; }
+  .switch.small.on::after { transform: translateX(12px); }
+  .seg { display: flex; background: rgba(120,120,128,.16); border-radius: 8px; padding: 2px; margin-bottom: 12px; }
+  .seg button { flex: 1; border: 0; background: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+  .seg button.sel { background: var(--key); box-shadow: 0 1px 2px rgba(0,0,0,.18); font-weight: 600; }
+
+  .hold { display: flex; align-items: center; gap: 6px; margin: 0 2px 8px; color: var(--ink2); font-size: 12px; }
+  kbd { font: 600 12px -apple-system, sans-serif; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 6px; background: var(--key);
+    box-shadow: 0 0 0 .5px var(--line), 0 1px 1px rgba(0,0,0,.2); display: inline-grid; place-items: center; color: var(--ink); }
+  .layer { border: 0; background: none; padding: 2px; border-radius: 8px; cursor: pointer; display: inline-flex; gap: 2px; opacity: .5; }
+  .layer.sel { opacity: 1; background: var(--accent-soft); }
+  .layer.add { opacity: .8; color: var(--accent); font-weight: 600; padding: 2px 8px; }
+
+  .trackpad { height: 236px; border-radius: 16px; background: var(--pad); border: 1px solid var(--pad-line); padding: 6px;
+    display: grid; grid-template: 44px 1fr 44px / 52px 1fr 52px; gap: 5px; }
+  .edge { display: flex; gap: 5px; min-width: 0; min-height: 0; }
+  .edge[data-e=top] { grid-area: 1 / 1 / 2 / 4; }
+  .edge[data-e=bottom] { grid-area: 3 / 1 / 4 / 4; }
+  .edge[data-e=left] { grid-area: 2 / 1; flex-direction: column; }
+  .edge[data-e=right] { grid-area: 2 / 3; flex-direction: column; }
+  .middle { grid-area: 2 / 2; border-radius: 10px; display: grid; place-items: center; text-align: center; color: var(--ink2); font-size: 11.5px; padding: 10px; line-height: 1.5; }
+  .tile { flex: 1 1 0; min-width: 0; min-height: 0; border: 0; border-radius: 9px; background: var(--tile); cursor: pointer; color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px; overflow: hidden; font-size: 9.5px;
+    transition: flex-grow .42s cubic-bezier(.2,1.1,.3,1), opacity .25s, transform .25s, background .15s; }
+  .tile svg { width: 16px; height: 16px; flex: none; }
+  .tile span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tile.slider { background: linear-gradient(to top, var(--accent-soft) 60%, var(--tile) 60%); }
+  .edge[data-e=top] .tile.slider, .edge[data-e=bottom] .tile.slider { background: linear-gradient(to right, var(--accent-soft) 60%, var(--tile) 60%); }
+  .tile.sel { box-shadow: inset 0 0 0 2px var(--accent); }
+  .tile.gone { flex-grow: .0001; opacity: 0; transform: scale(.6); padding: 0; }
+  .tile.plus { flex: 0 0 34px; background: none; border: 1.5px dashed var(--pad-line); color: var(--ink2); font-size: 17px; }
+  .edge[data-e=left] .tile.plus, .edge[data-e=right] .tile.plus { flex-basis: 30px; }
+  .edge.empty .tile.plus { flex: 1 1 0; }
+  .tile.plus:hover { color: var(--accent); border-color: var(--accent); }
+
+  .detail { background: var(--card); border-radius: 10px; margin-top: 10px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row b { font-weight: 600; }
+  .row svg { width: 18px; height: 18px; flex: none; }
+  .row small { color: var(--ink2); }
+  .row input[type=range] { width: 130px; accent-color: var(--accent); }
+  .link { color: var(--accent); border: 0; background: none; cursor: pointer; padding: 0; }
+  .link.danger { color: #d9372c; }
+  .icon-btn { border: 0; background: rgba(120,120,128,.16); border-radius: 6px; width: 24px; height: 22px; cursor: pointer; }
+  .hint { color: var(--ink2); font-size: 11.5px; margin: 10px 4px 0; text-align: center; }
+  .foot { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 12px; }
+  .foot button { border: 0; background: none; color: var(--ink2); cursor: pointer; padding: 0; }
+
+  .back { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; font-size: 13px; }
+  .search { width: 100%; border: 0; border-radius: 8px; padding: 7px 10px; background: var(--card); color: var(--ink); font: inherit; margin-bottom: 8px; outline: none; }
+  .actions { max-height: 330px; overflow-y: auto; background: var(--card); border-radius: 10px; }
+  .actions h3 { position: sticky; top: 0; margin: 0; padding: 5px 10px; font-size: 11px; color: var(--ink2); background: var(--panel); font-weight: 600; }
+  .actions button { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 6px 10px; cursor: pointer; }
+  .actions button:hover { background: var(--accent); color: #fff; }
+  .actions button svg { width: 15px; height: 15px; flex: none; }
+  .actions button small { margin-left: auto; opacity: .6; }
+
+  .setting { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  .setting:last-child { border-bottom: 0; }
+  .setting span { flex: 1; }
+  .setting input[type=range] { width: 120px; accent-color: var(--accent); }
+  .list { background: var(--card); border-radius: 10px; overflow: hidden; }
+
+  .hud { position: absolute; left: 50%; bottom: 90px; transform: translateX(-50%); width: 230px; padding: 14px 16px; border-radius: 16px;
+    background: var(--panel); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 12px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .hud.show { opacity: 1; }
+  .hud svg { width: 22px; height: 22px; flex: none; }
+  .hud .track { flex: 1; height: 6px; border-radius: 3px; background: rgba(120,120,128,.3); overflow: hidden; }
+  .hud .fill { height: 100%; width: 62%; background: var(--ink); border-radius: 3px; }
+  .note { position: absolute; left: 24px; bottom: 20px; max-width: 430px; color: var(--ink2); font-size: 12px; line-height: 1.5; }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="menubar">
+  <div class="left"><b>Finder</b><span>Ablage</span><span>Bearbeiten</span><span>Darstellung</span></div>
+  <button class="tray open" id="tray" title="Padglide" aria-label="Padglide">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="1.7" y="3.2" width="14.6" height="11.6" rx="2.6"/><path d="M5 11.2c2.2-.2 3.4-1.4 4.2-2.6S11 6.6 13 6.6"/></svg>
+  </button>
+  <span class="status">100 %</span><span class="status">Fr. 25. Dez. 00:20</span>
+</div>
+
+<div class="popover open" id="popover">
+  <div id="main">
+    <div class="head"><div><h1>Padglide</h1><div class="sub" id="sub">Gesten sind aktiv</div></div><div class="grow"></div><button class="switch on" id="power" aria-label="Padglide an oder aus"></button></div>
+    <div class="seg"><button class="sel" data-tab="gesten">Gesten</button><button data-tab="allgemein">Allgemein</button></div>
+    <div id="gesten">
+      <div class="hold"><span>Beim Halten von</span><span id="layers"></span></div>
+      <div class="trackpad">
+        <div class="edge" data-e="top"></div><div class="edge" data-e="left"></div>
+        <div class="middle" id="middle"></div>
+        <div class="edge" data-e="right"></div><div class="edge" data-e="bottom"></div>
+      </div>
+      <div id="detail"></div>
+    </div>
+    <div id="allgemein" hidden>
+      <div class="list">
+        <div class="setting"><span>Bei der Anmeldung starten</span><button class="switch small on" data-flip aria-label="Bei der Anmeldung starten"></button></div>
+        <div class="setting"><span>Anzeige beim Regeln</span><button class="switch small on" data-flip aria-label="Anzeige beim Regeln"></button></div>
+        <div class="setting"><span>Haptik im Trackpad</span><button class="switch small on" data-flip aria-label="Haptik im Trackpad"></button></div>
+        <div class="setting"><span>Breite der Ränder</span><input type="range" min="10" max="30" value="18" aria-label="Breite der Ränder"></div>
+      </div>
+      <div class="list" style="margin-top:10px">
+        <div class="setting"><span>Belegung</span><button class="link">Exportieren …</button><button class="link">Importieren …</button></div>
+        <div class="setting"><span>Berechtigung „Bedienungshilfen“</span><small style="color:var(--ink2)">erteilt</small></div>
+        <div class="setting"><span>Touch-Inspektor</span><button class="link">Öffnen …</button></div>
+      </div>
+    </div>
+    <div class="foot"><span>Version 0.1</span><button>Padglide beenden</button></div>
+  </div>
+  <div id="picker" hidden></div>
+</div>
+
+<div class="hud" id="hud">
+  <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 6h2.5L8 3v10L4.5 10H2z"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.4 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+  <div class="track"><div class="fill"></div></div>
+</div>
+
+<p class="note"><b>Mockup zum Durchklicken.</b> Auf ein „+“ am Rand klicken und eine Funktion wählen: Das Feld erscheint, die anderen rücken von selbst zusammen. Ein Feld anklicken, um es zu verschieben, zu ändern oder zu entfernen. Oben und unten passen bis zu sechs Felder, links und rechts zwei. Funktionen zum Tippen werden Tasten, Regler werden Schieber.</p>
+
+<script>
+const MAX = { top: 6, bottom: 6, left: 2, right: 2 };
+const EDGE_NAME = { top: "Oberer Rand", bottom: "Unterer Rand", left: "Linker Rand", right: "Rechter Rand" };
+const P = {
+  prev: '<path d="M8 3v10L2 8zM14 3v10L8 8z"/>', next: '<path d="M2 3l6 5-6 5zM8 3l6 5-6 5z"/>',
+  play: '<path d="M2 3l6 5-6 5zM10 3h1.6v10H10zM13 3h1.6v10H13z"/>',
+  vol: '<path d="M2 6h2.5L8 3v10L4.5 10H2z"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+  mute: '<path d="M2 6h2.5L8 3v10L4.5 10H2z"/><path d="M10.5 6l3.5 4M14 6l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+  sun: '<circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+  key: '<rect x="1.5" y="4" width="13" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 7h1M7.5 7h1M11 7h1M5 9.6h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+  lock: '<rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+  shot: '<path d="M2 5V3.2A1.2 1.2 0 0 1 3.2 2H5M11 2h1.8A1.2 1.2 0 0 1 14 3.2V5M14 11v1.8a1.2 1.2 0 0 1-1.2 1.2H11M5 14H3.2A1.2 1.2 0 0 1 2 12.8V11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="8" r="1.8"/>',
+  copy: '<rect x="5" y="5" width="8" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 10.5V3.8A1.3 1.3 0 0 1 4.3 2.5H10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+  undo: '<path d="M5.5 3.5L2.5 6.5l3 3M2.8 6.5H10a3.5 3.5 0 0 1 0 7H6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  tab: '<path d="M2 12.5V5.2A1.2 1.2 0 0 1 3.2 4H7l1 1.8h4.8A1.2 1.2 0 0 1 14 7v5.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+  app: '<rect x="2.5" y="2.5" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+  moon: '<path d="M11.5 10.5A5.5 5.5 0 0 1 6 2.6a5.6 5.6 0 1 0 7.2 6.9 5.4 5.4 0 0 1-1.7 1z"/>',
+  scroll: '<path d="M8 2v12M5.5 4.5L8 2l2.5 2.5M5.5 11.5L8 14l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  dot: '<circle cx="8" cy="8" r="2.4"/>',
+};
+const svg = (k) => `<svg viewBox="0 0 16 16" fill="currentColor">${P[k] || P.dot}</svg>`;
+// [Name, Symbol, Regler?]
+const CATALOG = {
+  "Regler (gleiten)": [["Lautstärke", "vol", 1], ["Helligkeit", "sun", 1], ["Tastaturhelligkeit", "key", 1], ["Scrollen", "scroll", 1], ["Zoomen", "dot", 1], ["Apps wechseln", "app", 1], ["Tabs wechseln", "tab", 1], ["Schreibtische wechseln", "dot", 1], ["Widerrufen & Wiederholen", "undo", 1], ["Deine Stelle im Titel", "play", 1], ["Zwei eigene Aktionen …", "dot", 1]],
+  "Musik und Ton": [["Play/Pause", "play"], ["Nächster Titel", "next"], ["Vorheriger Titel", "prev"], ["Stummschalten", "mute"]],
+  "Bildschirm": [["Ruhezustand für Display", "moon"], ["Bildschirm sperren", "lock"], ["Bildschirmfotos", "shot"]],
+  "Dein Mac": [["Mission Control", "dot"], ["Programmfenster", "dot"], ["Schreibtisch einblenden", "dot"], ["Spotlight", "dot"]],
+  "Bearbeiten": [["Kopieren", "copy"], ["Einsetzen", "copy"], ["Ausschneiden", "dot"], ["Widerrufen", "undo"], ["Wiederholen", "undo"], ["Alles auswählen", "dot"]],
+  "Tabs und Fenster": [["Neuer Tab", "tab"], ["Tab schließen", "tab"], ["Nächster Tab", "tab"], ["Zurück", "dot"], ["Vorwärts", "dot"], ["Neu laden", "dot"], ["Minimieren", "dot"], ["Vollbildmodus", "dot"], ["Zur letzten App wechseln", "app"]],
+  "Etwas öffnen": [["Eine App …", "app"], ["Eine Datei …", "dot"], ["Ein Ordner …", "tab"], ["Ein Link …", "dot"]],
+  "Alles andere": [["Beliebiges Tastenkürzel …", "key"], ["Text, der getippt wird …", "key"], ["Kurzbefehl aus „Kurzbefehle“ …", "dot"]],
+};
+const LOOKUP = Object.fromEntries(Object.values(CATALOG).flat().map((a) => [a[0], a]));
+let uid = 0;
+const field = (name) => ({ id: ++uid, name, icon: LOOKUP[name][1], slider: !!LOOKUP[name][2] });
+const state = {
+  layer: 0, selected: null, adding: null,
+  layers: [{ mods: "⌘", top: ["Vorheriger Titel", "Play/Pause", "Nächster Titel"].map(field), bottom: [], left: [field("Helligkeit")], right: [field("Lautstärke")] }],
+};
+const el = (id) => document.getElementById(id);
+const cur = () => state.layers[state.layer];
+const edgeEl = (e) => document.querySelector(`.edge[data-e=${e}]`);
+const find = (id) => { for (const e of Object.keys(MAX)) { const i = cur()[e].findIndex((f) => f.id === id); if (i >= 0) return { e, i, f: cur()[e][i] }; } return null; };
+
+function tileHTML(f, compact) {
+  return svg(f.icon) + (compact ? "" : `<span>${f.name}</span>`);
+}
+// Bestehende Kacheln bleiben im DOM, damit Breiten weich übergehen.
+function renderEdge(e, fresh) {
+  const box = edgeEl(e), fields = cur()[e], side = e === "left" || e === "right";
+  const compact = side || fields.length >= 5;
+  const have = new Map([...box.querySelectorAll(".tile[data-id]")].map((t) => [+t.dataset.id, t]));
+  if (fresh) { box.innerHTML = ""; have.clear(); }
+  for (const [id, t] of have) if (!fields.some((f) => f.id === id)) { t.classList.add("gone"); t.removeAttribute("data-id"); setTimeout(() => t.remove(), 420); }
+  let plus = box.querySelector(".plus");
+  if (!plus) { plus = document.createElement("button"); plus.className = "tile plus"; plus.textContent = "+"; plus.dataset.add = e; plus.title = "Funktion hinzufügen"; box.append(plus); }
+  fields.forEach((f) => {
+    let t = have.get(f.id);
+    if (!t) { t = document.createElement("button"); t.dataset.id = f.id; if (!fresh) { t.className = "tile gone"; setTimeout(() => t.classList.remove("gone"), 30); } }
+    t.className = `tile ${f.slider ? "slider" : ""} ${state.selected === f.id ? "sel" : ""} ${t.classList.contains("gone") ? "gone" : ""}`;
+    t.title = f.name; t.innerHTML = tileHTML(f, compact);
+    box.insertBefore(t, plus);
+  });
+  plus.style.display = fields.length >= MAX[e] ? "none" : "";
+  box.classList.toggle("empty", fields.length === 0);
+}
+function renderLayers() {
+  el("layers").innerHTML = state.layers.map((l, i) => `<button class="layer ${i === state.layer ? "sel" : ""}" data-layer="${i}">${[...l.mods].map((m) => `<kbd>${m}</kbd>`).join("")}</button>`).join("")
+    + (state.layers.length < 3 ? `<button class="layer add" data-layer="new" title="Weitere Belegung für eine andere Taste">+</button>` : "");
+  el("middle").innerHTML = `${[...cur().mods].join("")} halten, dann am Rand<br>tippen oder gleiten.<br>Die Mitte bleibt frei.`;
+}
+function renderDetail() {
+  const hit = state.selected && find(state.selected);
+  if (!hit) { el("detail").innerHTML = `<p class="hint">Auf „+“ klicken, um eine Funktion an den Rand zu legen.</p>`; return; }
+  const { e, i, f } = hit, n = cur()[e].length;
+  el("detail").innerHTML = `<div class="detail">
+    <div class="row">${svg(f.icon)}<div class="grow"><b>${f.name}</b><br><small>${EDGE_NAME[e]} · Feld ${i + 1} von ${n} · ${f.slider ? "gleiten" : "tippen"}</small></div>
+      <button class="icon-btn" data-move="-1" ${i === 0 ? "disabled" : ""} aria-label="nach vorn">‹</button><button class="icon-btn" data-move="1" ${i === n - 1 ? "disabled" : ""} aria-label="nach hinten">›</button></div>
+    ${f.slider ? `<div class="row"><span class="grow">Empfindlichkeit</span><input type="range" min="25" max="400" value="100" aria-label="Empfindlichkeit"></div>
+      <div class="row"><span class="grow">Richtung umkehren</span><button class="switch small" data-flip aria-label="Richtung umkehren"></button></div>` : ""}
+    <div class="row"><button class="link" data-change>Andere Funktion …</button><span class="grow"></span><button class="link danger" data-remove>Entfernen</button></div></div>`;
+}
+function renderPicker(filter = "") {
+  const e = state.adding.edge, q = filter.trim().toLowerCase();
+  const groups = Object.entries(CATALOG).map(([g, items]) => [g, items.filter((a) => a[0].toLowerCase().includes(q))]).filter(([, items]) => items.length);
+  el("picker").innerHTML = `<div class="head"><button class="back" data-cancel>‹ Zurück</button><div class="grow"></div><h1>${EDGE_NAME[e]}</h1></div>
+    <input class="search" id="search" placeholder="Funktion suchen" value="${filter.replace(/"/g, "&quot;")}" aria-label="Funktion suchen">
+    <div class="actions">${groups.map(([g, items]) => `<h3>${g}</h3>` + items.map((a) => `<button data-pick="${a[0].replace(/"/g, "&quot;")}">${svg(a[1])}<span>${a[0]}</span><small>${a[2] ? "gleiten" : "tippen"}</small></button>`).join("")).join("") || `<p class="hint" style="padding:14px">Nichts gefunden.</p>`}</div>`;
+  const s = el("search"); s.focus(); s.setSelectionRange(s.value.length, s.value.length);
+  s.addEventListener("input", () => renderPicker(s.value));
+}
+function render(fresh) { Object.keys(MAX).forEach((e) => renderEdge(e, fresh)); renderLayers(); renderDetail(); }
+function showPicker(on) { el("picker").hidden = !on; el("main").hidden = on; if (on) renderPicker(); }
+function flashHud() { const h = el("hud"); h.classList.add("show"); clearTimeout(flashHud.t); flashHud.t = setTimeout(() => h.classList.remove("show"), 1600); }
+
+el("tray").addEventListener("click", () => { el("popover").classList.toggle("open"); el("tray").classList.toggle("open"); });
+el("popover").addEventListener("click", (ev) => {
+  const t = ev.target.closest("button"); if (!t) return;
+  const hit = state.selected && find(state.selected);
+  if (t.id === "power") { t.classList.toggle("on"); el("sub").textContent = t.classList.contains("on") ? "Gesten sind aktiv" : "Pausiert"; }
+  else if (t.hasAttribute("data-flip")) t.classList.toggle("on");
+  else if (t.dataset.tab) { document.querySelectorAll(".seg [data-tab]").forEach((b) => b.classList.toggle("sel", b === t)); el("gesten").hidden = t.dataset.tab !== "gesten"; el("allgemein").hidden = t.dataset.tab !== "allgemein"; }
+  else if (t.dataset.layer === "new") { const free = ["⌥", "⌃", "⌘⇧"].find((m) => !state.layers.some((l) => l.mods === m)); state.layers.push({ mods: free, top: [], bottom: [], left: [], right: [] }); state.layer = state.layers.length - 1; state.selected = null; render(true); }
+  else if (t.dataset.layer) { state.layer = +t.dataset.layer; state.selected = null; render(true); }
+  else if (t.dataset.add) { state.adding = { edge: t.dataset.add, replace: null }; showPicker(true); }
+  else if (t.dataset.id) { state.selected = state.selected === +t.dataset.id ? null : +t.dataset.id; render(); }
+  else if (t.hasAttribute("data-cancel")) showPicker(false);
+  else if (t.dataset.pick) {
+    const { edge, replace } = state.adding, f = field(t.dataset.pick);
+    if (replace) { const h = find(replace); f.id = replace; cur()[h.e][h.i] = f; } else cur()[edge].push(f);
+    state.selected = f.id; showPicker(false); render(); if (f.name === "Lautstärke") flashHud();
+  }
+  else if (t.dataset.move && hit) { const a = cur()[hit.e]; a.splice(hit.i + +t.dataset.move, 0, a.splice(hit.i, 1)[0]); render(); }
+  else if (t.hasAttribute("data-change") && hit) { state.adding = { edge: hit.e, replace: hit.f.id }; showPicker(true); }
+  else if (t.hasAttribute("data-remove") && hit) { cur()[hit.e].splice(hit.i, 1); state.selected = null; render(); }
+});
+render(true);
+setTimeout(flashHud, 600);
+</script>
+</body>
+</html>
