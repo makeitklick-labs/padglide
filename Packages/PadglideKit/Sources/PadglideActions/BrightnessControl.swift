@@ -7,7 +7,13 @@ import PadglideCore
 /// Whatever is missing on this Mac or in this version of macOS reads as `nil`.
 final class BrightnessControl: BrightnessControlling {
     private let displayServices = DisplayServices()
-    private var foundBacklight: KeyboardBacklight?
+    private let findBacklight: () -> KeyboardLight?
+    private var foundBacklight: KeyboardLight?
+
+    /// `findBacklight` stands in for the keyboard of this Mac in tests.
+    init(findBacklight: @escaping () -> KeyboardLight? = { KeyboardBacklight() }) {
+        self.findBacklight = findBacklight
+    }
 
     var display: Double? {
         guard let display = Self.builtInDisplay else { return nil }
@@ -21,19 +27,21 @@ final class BrightnessControl: BrightnessControlling {
 
     var keyboard: Double? { backlight?.brightness.map(Double.init) }
 
-    /// `false` while macOS suppresses the backlight.
+    /// `false` while macOS keeps the backlight dark by itself, as it does with the lid closed.
+    ///
+    /// macOS reports the backlight as suppressed whenever it is dark, also when it is only set to 0, so that says
+    /// nothing before setting. Setting reports success either way. Only afterwards do the two differ: a backlight
+    /// that macOS keeps dark is still suppressed, one that was merely off is not.
     func setKeyboard(_ value: Double) -> Bool {
-        guard let backlight, !backlight.isSuppressed else { return false }
-        return backlight.setBrightness(Float(min(max(value, 0), 1)))
+        guard let backlight else { return false }
+        let level = Float(min(max(value, 0), 1))
+        guard backlight.setBrightness(level) else { return false }
+        return level <= 0 || !backlight.isSuppressed
     }
 
-    /// macOS turns the backlight off by itself, for example in bright light. It then reads as 0, and setting it
-    /// reports success without any effect.
-    var isKeyboardSuppressed: Bool { backlight?.isSuppressed ?? false }
-
     /// Looks again as long as there is none, because a keyboard may appear later.
-    private var backlight: KeyboardBacklight? {
-        if foundBacklight == nil { foundBacklight = KeyboardBacklight() }
+    private var backlight: KeyboardLight? {
+        if foundBacklight == nil { foundBacklight = findBacklight() }
         return foundBacklight
     }
 
@@ -71,7 +79,14 @@ private struct DisplayServices {
     }
 }
 
-private struct KeyboardBacklight {
+/// The backlight of one keyboard. Values go from 0 to 1.
+protocol KeyboardLight {
+    var brightness: Float? { get }
+    var isSuppressed: Bool { get }
+    func setBrightness(_ value: Float) -> Bool
+}
+
+private struct KeyboardBacklight: KeyboardLight {
     private typealias Get = @convention(c) (AnyObject, Selector, UInt64) -> Float
     private typealias Set = @convention(c) (AnyObject, Selector, Float, UInt64) -> Bool
     private typealias Ask = @convention(c) (AnyObject, Selector, UInt64) -> Bool

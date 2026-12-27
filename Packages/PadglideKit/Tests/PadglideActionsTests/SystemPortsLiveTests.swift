@@ -20,8 +20,24 @@ struct SystemPortsLiveTests {
 
     @Test func keyboardBrightnessSetAndRestore() async throws {
         let brightness = BrightnessControl()
-        try #require(!brightness.isKeyboardSuppressed, "macOS keeps the backlight off: too much light, or the lid is closed")
         try await setAndRestore("Keyboard", read: { brightness.keyboard }, set: brightness.setKeyboard)
+    }
+
+    /// With the lid closed macOS keeps the backlight dark, and this fails.
+    @Test func keyboardBrightnessComesOnFromOff() async throws {
+        let brightness = BrightnessControl()
+        let before = try #require(brightness.keyboard, "Keyboard cannot be read")
+        defer { _ = brightness.setKeyboard(before) }
+
+        #expect(brightness.setKeyboard(0))
+        try await Task.sleep(for: .milliseconds(400))
+        #expect(brightness.keyboard == 0)
+
+        #expect(brightness.setKeyboard(0.3))
+        try await Task.sleep(for: .milliseconds(400))
+        let after = try #require(brightness.keyboard)
+        print("Keyboard from off: set 0.3, read \(after)")
+        #expect(abs(after - 0.3) < 0.05)
     }
 
     /// Presses ⌃F18, which nothing listens to, while ⌘ is held. ⌘ is held artificially, because nobody is there
