@@ -1,6 +1,6 @@
 # Contributing
 
-Padglide is at version 0.1. It has been used by hand on one MacBook; much of it is covered by tests but not by fingers. Reports from other Macs, other trackpads and macOS 26 help most.
+Padglide is at version 0.1.1. It has been used by hand on one MacBook; much of it is covered by tests but not by fingers. Reports from other Macs, other trackpads and macOS 26 help most.
 
 ## Report a problem
 
