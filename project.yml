@@ -31,8 +31,8 @@ targets:
       base:
         PRODUCT_NAME: Padglide
         PRODUCT_BUNDLE_IDENTIFIER: de.pg-development.padglide
-        MARKETING_VERSION: "0.1"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "0.1.1"
+        CURRENT_PROJECT_VERSION: "2"
         ENABLE_HARDENED_RUNTIME: YES
         CODE_SIGN_ENTITLEMENTS: App/Resources/Padglide.entitlements
         # Holds what Xcode has no build setting for. The rest is generated and merged with it.

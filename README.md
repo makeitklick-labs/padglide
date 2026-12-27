@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="#what-you-need"><img src="https://img.shields.io/badge/macOS-26%2B-black" alt="macOS 26 and newer"></a>
-  <a href="#install"><img src="https://img.shields.io/badge/version-0.1%20%C2%B7%20build%20from%20source-4c8dff" alt="Version 0.1, build from source"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.1.1%20%C2%B7%20build%20from%20source-4c8dff" alt="Version 0.1.1, build from source"></a>
   <a href="#what-you-need"><img src="https://img.shields.io/badge/interface-English%20%C2%B7%20Deutsch-475569" alt="Interface in English and German"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License MIT"></a>
 </p>
@@ -139,7 +139,7 @@ A window that shows what the trackpad reports: every finger, the field under it,
 
 ## Install
 
-There is no download yet. Padglide is at version 0.1 and you [build it yourself](#build-it-yourself).
+There is no download yet. Padglide is at version 0.1.1 and you [build it yourself](#build-it-yourself).
 
 The first start opens a welcome window with three steps: what the app does, the permission it needs, and one try on a picture of your trackpad. "Show Welcome…" in the popover's "…" menu brings it back.
 
