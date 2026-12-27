@@ -122,6 +122,19 @@ Ob der Deckel oder die Umgebungshelligkeit der Grund war, ist nicht gemessen. Di
 
 Das eingebaute Display wurde im selben Zustand weiter als angeschlossen und aktiv geführt, Lesen und Setzen seiner Helligkeit gingen.
 
+### 27.12.2026 · „Unterdrückt“ meldet macOS auch bei Helligkeit 0 (zum Nachtrag vom 25.12.)
+
+Mit offenem Deckel und Tastaturhelligkeit 0 meldet `isBacklightSuppressedOnKeyboard:` ebenfalls „ja“. Setzen wirkt in diesem Zustand, und die Meldung verschwindet sofort.
+
+| Schritt | Gelesene Helligkeit | `backlightLevelForKeyboard:` | Unterdrückt |
+|---|---|---|---|
+| vorher | 0.0 | 0.0 | ja |
+| 0.3 gesetzt (Rückgabe wahr), sofort gelesen | 0.3 | 4.468 | nein |
+| 0.0005 gesetzt, sofort gelesen | 0.0005 | 0.10728 | nein |
+| 0.0 gesetzt, sofort gelesen | 0.0 | 0.0 | ja |
+
+Die Abfrage vor dem Setzen hat deshalb jedes Einschalten aus 0 verhindert. Die App setzt jetzt zuerst und fragt danach: Ist die Beleuchtung nach einem Wert über 0 noch unterdrückt, hält macOS sie selbst dunkel (`BrightnessControl.setKeyboard`). Der Fall mit geschlossenem Deckel ist am 27.12. nicht erneut gemessen.
+
 ### 25.12.2026 · `MTDeviceStart` liefert einen Rückgabewert, Geräte werden wieder freigegeben (zu Abschnitt 1)
 
 Das Prüfprogramm hat `MTDeviceStart` und `MTDeviceStop` als `void` deklariert und die Geräte für die Laufzeit festgehalten. Die App deklariert beide mit `int` (`CMultitouch.h`), wertet beim Start 0 als „läuft“ und gibt die Geräte direkt nach `MTDeviceStop` frei (`MultitouchSource.swift`). Das geschieht beim Beenden, nach dem Ruhezustand und beim An- und Abstecken eines Trackpads.
